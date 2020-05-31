@@ -64,7 +64,50 @@ Any matcher from the [matcher library](https://pub.dev/documentation/matcher/lat
 
 Use [mockito](https://pub.dev/packages/mockito) to create stubs, mocks, and spies.
 
-Use constructor, property, or method injection to inject mocks.
+Create a mock
+
+        class MockService extends Mock implements SomeService {}
+
+Use constructor, property, or method injection to inject mocks, e.g.
+
+        test('description', () {
+            final mockService = MockService();
+            final sut = Sut(service: mockService);
+            ...
+        });
+
+Verify interactions with a mock
+
+         verify(mockService.someMethod());
+
+         verify(mockService.someMethod()).called(2);
+
+         verifyNever(mockService.someMethod());
+
+Using stubs
+
+        test('description', () {
+            final mockService = MockService();            
+            when(mockService.someMethod()).thenReturn('foo');
+            final sut = Sut(service: mockService);
+            ...
+        });
+
+Stub exceptions
+
+        when(mockService.someMethod()).thenThrow(RangeError('foo'));
+
+Stub async methods
+
+        when(mockService.someAsyncMethod()).thenAnswer((_) => Future.value('foo'));
+
+Stub with argument matches
+
+        when(mockService.someMethod('foo')).thenReturn('bar');
+
+        when(mockService.someMethod(any)).thenReturn('bar');
+
+        when(mockService.someMethod(argThat(startsWith("foo")))).thenReturn('bar');
 
 ### Testing async code
 
@@ -77,7 +120,11 @@ Use `async`/`await` in tests, e.g.
 
 ### Snapshot tests
 
+Use the `matchesGoldenFile` matcher to assert a widget matches a given image
 
+        await expectLater(find.byType(MyWidget), matchesGoldenFile('main.png'));
+
+Create master images with `flutter test --update-goldens`. Run without `--update-goldens` to verify matches.
 
 ## Running Tests
 
