@@ -124,7 +124,37 @@ Use the `matchesGoldenFile` matcher to assert a widget matches a given image
 
         await expectLater(find.byType(MyWidget), matchesGoldenFile('main.png'));
 
-Create master images with `flutter test --update-goldens`. Run without `--update-goldens` to verify matches.
+Create master images with `flutter test --update-goldens`. Run without `--update-goldens` to test for an existing match.
+
+### Widget tests
+
+        testWidgets('description', (WidgetTester tester) async {
+            ...
+        }
+
+Use `pumpWidget` to run your widgets build method
+
+        testWidgets('description', (WidgetTester tester) async {
+            tester.pumpWidget(MyWidget());
+        }
+
+Use finders to locate expected widgets
+
+        find.text('foo');
+
+        find.byKey(Key('foo'));
+
+        find.byType(CupertinoButton);
+
+Use matchers to verify
+
+        findsOneWidget
+
+        findsNWidgets(3)
+
+Example;
+
+        expect(find.byType(CupertinoButton), findsOneWidget);
 
 ## Running Tests
 
