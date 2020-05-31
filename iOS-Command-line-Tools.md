@@ -1,12 +1,12 @@
-# Working with iOS Simulators
+## Working with iOS Simulators
 
-## Pre-reqs
+### Pre-reqs
 
 Install Xcode, then run `xcode-select --install` for the prompt to install command-line tools.
 
 Use `simctl` to manage iOS simulators. Run `xcrun simctl --help` for full usage.
 
-## List available simulators
+### List available simulators
 
 List available device types (i.e. device models)
 
@@ -20,7 +20,7 @@ List available simulators (device type + runtime pairs)
 
     xcrun simctl list devices
 
-## Start a simulator
+### Start a simulator
 
 Use a device id from `xcrun simctl list devices` e.g.
 
@@ -31,13 +31,13 @@ Use a device id from `xcrun simctl list devices` e.g.
 
 Boot a device with `xcrun simctl boot 5E71F5DA-CC6D-4B75-8BF3-CD29650BAF49`
 
-## Install an app
+### Install an app
 
 Install a `.app` on a given device id
 
         xcrun simctl install 5E71F5DA-CC6D-4B75-8BF3-CD29650BAF49 /path/to/example.app
 
-## Create a simulator
+### Create a simulator
 
 1. Get the device type id from `xcrun simctl list devicetypes`
 
@@ -59,7 +59,7 @@ Install a `.app` on a given device id
    
 This will return a uuid (e.g. `C3AFBED3-9D36-486B-9A49-1DC3B0EC3F1A`) you can use to boot the simulator.
 
-## Clear, shutdown and delete simulators
+### Clear, shutdown and delete simulators
 
 Clean simulator state
 
@@ -73,15 +73,15 @@ Delete a simulator
 
         xcrun simctl shutdown C3AFBED3-9D36-486B-9A49-1DC3B0EC3F1A 2> /dev/null
 
-# Working with iOS Devices
+## Working with iOS Devices
 
-## Pre-reqs
+### Pre-reqs
 
 Install [Apple Configurator 2](https://itunes.apple.com/hu/app/apple-configurator-2/id1037126344)
 
 Open and go to `Apple Configurator 2` > `Install Automation Tools` to install `cfgutil`
 
-## Install an app
+### Install an app
 
 Connect a device via USB then do `cfgutil install-app [PATH_TO_IPA]` to install an app.
 
