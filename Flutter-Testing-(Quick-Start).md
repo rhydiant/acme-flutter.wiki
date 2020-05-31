@@ -118,15 +118,9 @@ Use `async`/`await` in tests, e.g.
            expect(result, isTrue);
         });
 
-### Snapshot tests
-
-Use the `matchesGoldenFile` matcher to assert a widget matches a given image
-
-        await expectLater(find.byType(MyWidget), matchesGoldenFile('main.png'));
-
-Create master images with `flutter test --update-goldens`. Run without `--update-goldens` to test for an existing match.
-
 ### Widget tests
+
+Use `testWidgets` to get access to a `WidgetTester`
 
         testWidgets('description', (WidgetTester tester) async {
             ...
@@ -138,7 +132,7 @@ Use `pumpWidget` to run your widgets build method
             tester.pumpWidget(MyWidget());
         }
 
-Use finders to locate expected widgets
+Use finders to locate expected (child) widgets
 
         find.text('foo');
 
@@ -156,13 +150,27 @@ Example;
 
         expect(find.byType(CupertinoButton), findsOneWidget);
 
+### Snapshot tests
+
+Use the `matchesGoldenFile` matcher to assert a widget matches a given image
+
+        await expectLater(find.byType(MyWidget), matchesGoldenFile('main.png'));
+
+Create master images with `flutter test --update-goldens`. Run without `--update-goldens` to test for an existing match.
+
 ## Running Tests
 
 `flutter test` to run all tests
 
 `flutter test /test/foo_test.dart` to run a single test file
 
+`flutter test --name SomeDescription` to run a named `group` or `test`
 
+Skip tests by adding `skip` to a `group`, `test` or `expect`, e.g.
+
+        test('description', () {
+            ...
+        }, skip: true);
 
 ## Code coverage
 
